@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anup Kaldate — Portfolio</title>
+<meta name="description" content="Anup Kaldate — finance operations professional at Citi, MBA Finance, building AI and automation tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, precise, a finance professional who builds things.
+   IDEA: a market chart of a career — each role is a data point on a rising line.
+   PICTURE: the career trajectory chart in the hero; nodes are roles, last node is "next".
+   COLOUR and TYPE: navy #0b1433 ground, scale #3b4fd8 > #4fc1c6 > #f7e463 > #e8452c; Red Hat Display 800 + Red Hat Text.
+   LAYOUT: full-bleed navy bands, hero chart across the full width under the name, ruled rows below. */
+:root{color-scheme:dark;--b:#3b4fd8;--t:#4fc1c6;--y:#f7e463;--r:#e8452c;
+  --bg:#0b1433;--bg2:#101c44;--card:#14224f;--line:#26366e;--ink:#eef1fb;--mute:#a9b3d6;--nav:rgba(11,20,51,.86);
+  --acc:#4fc1c6;--accInk:#06122e;--hi:#f7e463;--hiInk:#141a33;--warm:#ff7a5c;--ok:#4fd18b}
+:root[data-skin=paper]{color-scheme:light;--bg:#ffffff;--bg2:#f3f5fb;--card:#ffffff;--line:#dfe3f0;--ink:#0b1433;--mute:#4f5a7a;--nav:rgba(255,255,255,.9);
+  --acc:#2f43c9;--accInk:#ffffff;--hi:#0e7c83;--hiInk:#ffffff;--warm:#c4361d;--ok:#13804a}
+:root[data-skin=ocean]{--bg:#05282c;--bg2:#08333a;--card:#0c3f47;--line:#1c5a63;--ink:#eefaf9;--mute:#9cc5c4;--nav:rgba(5,40,44,.88);
+  --acc:#5fd3cf;--accInk:#032326;--hi:#ffd166;--hiInk:#2a1d00;--warm:#ff8a65;--ok:#7ee2a8}
+:root[data-skin=maroon]{--bg:#220a12;--bg2:#2c0f19;--card:#3a1521;--line:#5a2635;--ink:#fbf2ee;--mute:#d3aeb4;--nav:rgba(34,10,18,.88);
+  --acc:#f2b880;--accInk:#2a0c00;--hi:#f6d37a;--hiInk:#2a1d00;--warm:#ff8f7a;--ok:#8fe0a8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:28px}
+h3{font-size:20px;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.alt{background:var(--bg2)}
+.mute{color:var(--mute)}
+nav{position:sticky;top:0;z-index:10;background:var(--nav);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:800 20px "Red Hat Display",system-ui,sans-serif;text-decoration:none;margin-right:auto}
+.logo span{color:var(--acc)}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:8px;font-weight:500}
+.links a:hover,.links a:focus-visible{color:var(--ink);background:var(--card)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Red Hat Text",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.btn:hover{filter:brightness(1.12)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.hero{padding-bottom:24px}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero .sum{margin-top:22px}
+.photo{margin:0;position:relative;justify-self:end;width:100%;max-width:380px}
+.photo::before{content:"";position:absolute;inset:-10px;border-radius:28px;background:linear-gradient(135deg,var(--b),var(--t) 40%,var(--y) 75%,var(--r));z-index:0}
+.ph{position:relative;z-index:1;aspect-ratio:4/5;overflow:hidden;border-radius:20px;border:6px solid var(--bg);background:var(--card)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform:scale(1.7);transform-origin:50% 76.5%}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:800;letter-spacing:-.02em}
+.role{font:700 clamp(19px,2.2vw,24px) "Red Hat Display",system-ui,sans-serif;color:var(--acc);margin:14px 0 0}
+.sum{font-size:17px;max-width:62ch;margin:0}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.open{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:var(--mute);font-size:15px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}
+.fig{position:relative;height:clamp(300px,38vw,420px);margin-top:36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig .node{cursor:pointer}
+.fig .node:focus{outline:none}.fig .node:focus circle.ring{stroke:var(--y);stroke-width:3}
+.legend{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:13px;color:var(--mute)}
+.scale{height:6px;border-radius:3px;flex:1;max-width:320px;align-self:center;background:linear-gradient(90deg,var(--b),var(--t),var(--y),var(--r))}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.stats div{padding:22px 18px 6px 0}
+.stats b{display:block;font:800 clamp(28px,3.4vw,40px) "Red Hat Display",system-ui,sans-serif;color:var(--hi)}
+.stats span{color:var(--mute);font-size:15px}
+.xp{display:grid;gap:14px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:14px;transition:border-color .3s}
+.job.hl{border-color:var(--hi)}
+.job summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:16px;align-items:center;padding:20px 22px;min-height:44px}
+.job summary::-webkit-details-marker{display:none}
+.job .sw{width:14px;height:14px;border-radius:50%}
+.job .when{color:var(--mute);font-size:15px;white-space:nowrap;text-align:right}
+.job .co{color:var(--mute);font-size:15px;margin-top:4px}
+.job .chev{display:inline-block;margin-left:10px;transition:transform .2s}
+.job[open] .chev{transform:rotate(180deg)}
+.job ul{margin:0;padding:0 22px 22px 52px}
+.job li{margin:6px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{font-size:13px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 32%,transparent)}
+.job .tags{padding:0 22px 22px 52px;margin-top:-8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 24px}
+.chip{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 15px "Red Hat Text",system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:var(--hiInk)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.proj{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.proj .kind{font-size:14px;font-weight:600}
+.proj h3{margin:8px 0 10px}
+.proj p{margin:0 0 6px;color:var(--mute)}
+.proj .tags{margin-top:auto;padding-top:14px}
+.golinks{display:flex;gap:22px;flex-wrap:wrap;margin-top:12px}.proj a.go{font-weight:600;color:var(--acc);text-decoration:none;padding:8px 0}
+.proj a.go:hover{text-decoration:underline}
+.sub{margin:-14px 0 22px;max-width:60ch}
+.minor{font-size:22px;margin:44px 0 6px}
+.books{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px}
+.book{flex:0 0 160px;scroll-snap-align:start;text-decoration:none;color:inherit}
+.cover{position:relative;aspect-ratio:2/3;border-radius:6px 10px 10px 6px;overflow:hidden;box-shadow:0 12px 24px rgba(0,0,0,.35),inset 4px 0 0 rgba(255,255,255,.12);display:flex;align-items:flex-end;padding:14px;font:800 16px/1.15 "Red Hat Display",system-ui,sans-serif;color:#fff}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.book b{display:block;margin-top:12px;font-size:15px;line-height:1.3}
+.book span{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.book:hover .cover,.book:focus-visible .cover{transform:translateY(-4px)}.cover{transition:transform .25s}
+.post .date{color:var(--mute);font-size:13px;margin-left:8px;font-weight:400}
+.row a{color:var(--acc);text-decoration:none}.row a:hover{text-decoration:underline}
+.post{display:flex;flex-direction:column;gap:8px;padding:22px 0;border-top:2px solid var(--line)}
+.post .kind{font-size:14px;font-weight:600;color:var(--hi)}
+.post h3{font-size:19px}
+.post p{margin:0;color:var(--mute)}
+.post a{color:var(--acc);font-weight:600;text-decoration:none;padding:6px 0}
+.status{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-left:8px}
+.status.live{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 40px}
+.sk{padding:18px 0;border-top:1px solid var(--line)}
+.sk h3{font-size:17px;margin-bottom:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.row b{font-weight:600}
+.row .mute{font-size:15px;text-align:right}
+.contact{text-align:center}
+.contact h2{font-size:clamp(34px,5vw,56px)}
+.contact .ctas{justify-content:center}
+.toast{min-height:24px;margin-top:14px;color:var(--hi);font-size:15px}
+footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+@media(max-width:860px){.hero .top{grid-template-columns:minmax(0,1fr);gap:28px}.photo{justify-self:start;max-width:220px;order:-1;margin-left:10px}.two{grid-template-columns:minmax(0,1fr);gap:8px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.links{display:none}.job summary{grid-template-columns:12px minmax(0,1fr)}.job .when{grid-column:2;text-align:left}.job ul,.job .tags{padding-left:22px}.row{grid-template-columns:minmax(0,1fr)}.row .mute{text-align:left}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Anup<span>.</span></a>
+  <div class="links">
+    <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#writing">Books</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </div>
+  <a class="btn pri" href="#contact">Get in touch</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1 id="name"></h1>
+      <p class="role" id="headline"></p>
+      <p class="sum" id="summary"></p>
+      <div class="ctas" id="heroLinks"></div>
+      <div class="open" id="openTo"></div>
+    </div>
+    <figure class="photo">
+      <!-- To change your photo: upload a new image to this repo and put its file name in src below. -->
+      <div class="ph"><img id="photo" alt="Anup Kaldate" src="1000265810.jpg"></div>
+    </figure>
+  </div>
+  <div class="fig" id="chart" aria-label="Career trajectory chart"><svg id="svg" role="img" aria-label="Career trajectory, each point is a role"></svg></div>
+  <div class="legend"><span>Earlier</span><div class="scale"></div><span>Now and next · tap a point</span></div>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<section class="band alt" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="xp" id="xp"></div>
+</div></section>
+
+<section class="band" id="projects"><div class="wrap">
+  <h2>Projects and builds</h2>
+  <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band alt" id="writing"><div class="wrap">
+  <h2>Books and writing</h2>
+  <p class="mute sub">Nine books on Amazon, written with an AI-assisted research and writing process.</p>
+  <div class="books" id="books" tabindex="0" aria-label="Books, scroll sideways"></div>
+  <div class="ctas" style="margin-top:4px"><button class="btn" type="button" id="bPrev" aria-label="Previous books">←</button><button class="btn" type="button" id="bNext" aria-label="Next books">→</button></div>
+  <h3 class="minor">Recent LinkedIn posts</h3>
+  <div class="grid" id="wr"></div>
+  <div class="ctas"><a class="btn" id="allPosts" target="_blank" rel="noopener">All posts on LinkedIn</a></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills" id="sk"></div>
+</div></section>
+
+<section class="band alt" id="education"><div class="wrap two">
+  <div><h2>Education</h2><div id="edu"></div></div>
+  <div><h2>Certifications</h2><div id="cert"></div><h2 style="margin-top:48px">Awards</h2><div id="awd"></div></div>
+</div></section>
+
+<section class="band contact reveal" id="contact"><div class="wrap">
+  <h2>Let's work together</h2>
+  <p class="mute" id="contactLine" style="max-width:60ch;margin:0 auto"></p>
+  <div class="ctas" id="contactLinks" style="margin-top:28px"></div>
+  <div class="toast" id="toast" aria-live="polite"></div>
+</div></section>
+
+<footer><span id="foot"></span><span>Pune, India</span></footer>
+
+<script>
+{
+/* =====================================================================
+   EDIT YOUR CONTENT HERE — this is the only part you need to change.
+   To add a new job: copy one { ... } block inside "experience", paste it
+   at the TOP of the list, and change the text. Same for projects,
+   education and certifications. Save the file and re-upload.
+   ===================================================================== */
+const CONTENT = {
+  /* Colour theme: "midnight", "paper", "ocean" or "maroon" */
+  theme: "midnight",
+  name: "Anup Kaldate",
+  headline: "Finance operations professional · AI and automation builder",
+  summary: "I work in global banking operations at Citi, handling high-volume financial operations to strict SLA, accuracy and quality standards. With an MBA in Finance and experience across payments, reconciliations, accounting and audit, I use Generative AI and workflow automation to make finance processes faster and more reliable — and I build my own products along the way.",
+  openTo: "Open to finance operations and analyst roles — relocation or remote",
+  email: "anupkaldate@gmail.com",
+  linkedin: "https://www.linkedin.com/in/anup-kaldate-39a79b20a",
+  posts: "https://www.linkedin.com/in/anup-kaldate-39a79b20a/recent-activity/all/",
+  books: "https://www.amazon.in/s?k=anup+kaldate",
+  stats: [
+    { n: "9", l: "Books published on Amazon" },
+    { n: "3", l: "Awards in my first year at Citi" },
+    { n: "3", l: "Apps built and launched" },
+    { n: "MBA", l: "Finance, SPPU · 2024" }
+  ],
+  /* Newest job first. To add a job, copy a { ... } block and paste it at the top. */
+  experience: [
+    { title: "Operations Support Specialist", company: "Citicorp Services India Pvt. Ltd.", place: "Pune", start: "Sep 2025", end: "Present",
+      points: ["Process high-volume financial operations while maintaining SLA, accuracy and quality requirements.",
+               "Work across multiple operational workflows and adapt to changing priorities.",
+               "Support process standardisation and timely resolution of operational issues.",
+               "Collaborate with teams to keep transaction processing efficient and accurate.",
+               "Recognised with the Citi Copper Award and Citi Applause Award, and named Fastest Learner during Employee Appreciation Week 2026, within my first year.",
+               "Received a certificate of achievement at the USCC Ops Hackathon."],
+      tags: ["Banking operations", "SLA delivery", "Process standardisation"] },
+    { title: "Account Executive", company: "Insights Success Media & Technology Pvt. Ltd.", place: "Pune", start: "Jul 2024", end: "Aug 2025",
+      points: ["Managed invoicing, payment operations, collections and reconciliations across business workflows.",
+               "Maintained financial records and supported accurate, timely transaction processing.",
+               "Worked with Zoho Books, Stripe and PayPal for financial and payment operations.",
+               "Coordinated with internal stakeholders to resolve operational and payment issues."],
+      tags: ["Invoicing", "Reconciliations", "Zoho Books", "Stripe", "PayPal"] },
+    { title: "Audit Intern", company: "Devkar & Company", place: "Pune", start: "Aug 2023", end: "Oct 2023",
+      points: ["Supported audit assignments, tax filing, registrations and compliance documentation.",
+               "Assisted stock audits and field assignments, including an EY project engagement."],
+      tags: ["Audit", "Tax filing", "Compliance"] },
+    { title: "Accountant", company: "Shree Moraya Dairy and Agri Products", place: "Pune", start: "May 2020", end: "Apr 2021",
+      points: ["Managed daily accounting operations, invoicing, collections and cash records.",
+               "Coordinated a team of four with the sales team to support day-to-day operations.",
+               "Prepared financial records and supported compliance activities."],
+      tags: ["Accounting", "Collections", "Team coordination"] }
+  ],
+  /* cat: "finance", "markets" or "ai" — controls the filter buttons. status is optional. */
+  projects: [
+    { name: "Zoralis", kind: "AI · SaaS", cat: "ai", status: "Live", url: "https://zoralis.netlify.app",
+      text: "An AI-powered Vedic astrology platform for global markets, built and shipped solo. Freemium-to-paid model with sign-in, payments, PDF reports and weekly email notifications.",
+      tags: ["Gemini API", "Supabase", "Razorpay", "jsPDF", "Netlify"] },
+    { name: "Gift Record", kind: "Product · AI-built", cat: "ai", status: "In development", url: "https://anupkaldate1-ops.github.io/Gift-Record/", post: "https://www.linkedin.com/feed/update/urn:li:activity:7493775486494552064/",
+      text: "A digital version of the traditional Shagun book: record gifts and money given or received, occasions, family relationships and past gifting history, with a summary view and secure backup. Built with AI, without a coding background.",
+      tags: ["GitHub", "Authentication", "Databases", "AI-assisted build"] },
+    { name: "AI content creation automation", kind: "AI · Automation", cat: "ai", status: "In development", url: "", post: "https://www.linkedin.com/feed/update/urn:li:activity:7452639695622115328/",
+      text: "A SaaS workflow where a user gives a topic and the system runs the pipeline: research, script, visuals, voice and video, captions and publishing. The first n8n version turns about 2 hours of manual video uploading into minutes of oversight.",
+      tags: ["n8n", "Gemini", "Structured output", "YouTube API"] },
+    { name: "Automated gold trading system", kind: "Markets · Algo trading", cat: "markets", status: "Backtested", url: "", post: "https://www.linkedin.com/feed/update/urn:li:activity:7520236610219614208/",
+      text: "An Expert Advisor for MetaTrader 5 that finds, takes and manages gold (XAUUSD) trades on its own, using Smart Money Concepts (liquidity sweeps, break of structure), session filters and fixed risk with daily and weekly loss caps. One-year backtest on real-tick data: 303 trades, 55.8% win rate, profit factor 1.53, about 18% max drawdown. Backtest only; demo forward-testing is next.",
+      tags: ["MetaTrader 5", "Smart Money Concepts", "Risk controls", "Backtesting"] },
+    { name: "AI market analysis dashboard", kind: "Markets · AI", cat: "markets", status: "Prototype", url: "",
+      text: "React prototype for BTST and swing-trade research on Indian equities: an animated analysis pipeline and an AI chat strategist, designed to run on n8n with market data APIs and WhatsApp alerts.",
+      tags: ["React", "n8n", "Gemini", "F&O data"] },
+    { name: "Hyper Serpent", kind: "Game · PWA", cat: "ai", status: "Live", url: "https://anupkaldate1-ops.github.io/Smartphone-Snake/", post: "https://www.linkedin.com/feed/update/urn:li:activity:7458622084412248064/",
+      text: "My first cross-platform game, a modern take on the classic Nokia Snake: swipe and D-pad controls, a live global leaderboard, unlockable themes with a coin system, and modes like Boss Chase and Quantum Portals. Built with AI from a non-technical background.",
+      tags: ["PWA", "Leaderboard", "Mobile + web", "Gemini"] },
+    { name: "Finance workflow automation", kind: "Finance · Automation", cat: "finance", status: "", url: "",
+      text: "Automations that cut repetitive finance work: n8n flows and AI prompts for data preparation, reconciliation checks and reporting.",
+      tags: ["n8n", "API integration", "Prompt engineering"] }
+  ],
+  /* Books: "cover" is the Amazon image code; leave it "" to show a styled cover instead. */
+  books: [
+    { title: "The Folded Question Mark", sub: "25 unsolved mysteries the world still cannot explain", cover: "71CLFrZmaDL", url: "https://www.amazon.in/dp/B0HSC8LXC2" },
+    { title: "The Future of Finance with Artificial Intelligence", sub: "Gaining an edge in the digital era of finance", cover: "81t26cUCp3L", url: "https://www.amazon.in/dp/B0C9TTVXGG" },
+    { title: "Crimes of Finance", sub: "Unravelling global financial fraud cases", cover: "71cSUIF5zuL", url: "https://www.amazon.in/dp/B0CCWB5FGC" },
+    { title: "Race of Titans: Ford vs Ferrari", sub: "The Business Rivals series · co-written with Google Gemini", cover: "710cjB4BbqL", url: "https://www.amazon.in/dp/B0GDM1X9R8" },
+    { title: "The Burger War: McDonald's vs. Burger King", sub: "The Business Rivals series", cover: "81JR5O0NxuL", url: "https://www.amazon.in/dp/B0CW18R7SC" },
+    { title: "The Great Cola War: Coca-Cola vs. Pepsi", sub: "The Business Rivals series", cover: "61fOw+FnmZL", url: "https://www.amazon.in/dp/B0CMZN9K65" },
+    { title: "Beyond the Finish Line: Nike vs Adidas", sub: "The Business Rivals series", cover: "71q3LG2LzoL", url: "https://www.amazon.in/dp/B0C95DG4L1" },
+    { title: "Artificial Gravity", sub: "A locked-room mystery in space", cover: "71qCtPcQ2mL", url: "https://www.amazon.in/dp/B0FPRNW2P1" },
+    { title: "Mirrors and Alternate Realities", sub: "The shattered reflections", cover: "71nhlhS5zDL", url: "https://www.amazon.in/dp/B0CWF4FYH4" }
+  ],
+  /* LinkedIn posts, newest first. */
+  writing: [
+    { type: "Book launch", date: "Nov 2026", title: "The Folded Question Mark is live", text: "Why a temple flag that seems to fly against the wind started my new book, and how I used AI for research and illustrations while checking every claim.", url: "https://www.linkedin.com/feed/update/urn:li:activity:7529584626592460801/" },
+    { type: "Algo trading", date: "Oct 2026", title: "My first fully automated trading system", text: "Building a gold Expert Advisor with AI as pair-programmer, its one-year backtest results, and why demo forward-testing is the real exam.", url: "https://www.linkedin.com/feed/update/urn:li:activity:7520236610219614208/" },
+    { type: "Personal finance", date: "Oct 2026", title: "5 things money gives you that grow more valuable with time", text: "Choice, expertise, health, the courage to start over and supporting family: why peace of mind is the real luxury.", url: "https://www.linkedin.com/feed/update/urn:li:activity:7517660806550011904/" },
+    { type: "Building in public", date: "Aug 2026", title: "Building a product without knowing how to code", text: "Turning the Shagun book into Gift Book, what a leaked OAuth credential taught me about Git and security, and the business questions that come next.", url: "https://www.linkedin.com/feed/update/urn:li:activity:7493775486494552064/" },
+    { type: "Recognition", date: "Jul 2026", title: "Fastest Learner award at Citi", text: "Recognised during Employee Appreciation Week 2026, within my first year in the role.", url: "https://www.linkedin.com/feed/update/urn:li:activity:7484272817451216897/" },
+    { type: "Launch", date: "May 2026", title: "I published a video game", text: "From a commerce background with zero coding to a cross-platform game with a live leaderboard, built by learning through AI.", url: "https://www.linkedin.com/feed/update/urn:li:activity:7458622084412248064/" },
+    { type: "Automation", date: "Apr 2026", title: "Manual work is an invisible tax on growth", text: "Hours don't scale, systems do: mapping an n8n workflow that cuts video publishing from 2 hours to 5 minutes of oversight.", url: "https://www.linkedin.com/feed/update/urn:li:activity:7452639695622115328/" },
+    { type: "Book launch", date: "Jan 2026", title: "Race of Titans: Ford vs Ferrari", text: "The latest in my Business Rivals series, co-written with Google Gemini as an experiment in AI-assisted storytelling.", url: "https://www.linkedin.com/feed/update/urn:li:activity:7412488066227064832/" }
+  ],
+  skills: [
+    { group: "Finance operations", items: ["Accounts receivable", "Accounts payable", "Reconciliations", "Invoicing", "Payment operations", "Financial records", "Month-end support"] },
+    { group: "Process and analysis", items: ["Process improvement", "Process standardisation", "Digital transformation", "Financial modelling", "Data analytics", "Advanced Excel"] },
+    { group: "Tools and platforms", items: ["SAP FICO", "Zoho Books", "Stripe", "PayPal", "TradingView"] },
+    { group: "AI and automation", items: ["Generative AI tools", "Prompt engineering", "n8n", "API integration", "Firebase", "Supabase", "Netlify"] }
+  ],
+  education: [
+    { what: "MBA, Finance", where: "Savitribai Phule Pune University", when: "2024" },
+    { what: "B.Com", where: "Savitribai Phule Pune University", when: "2022" }
+  ],
+  certifications: [
+    { what: "Generative AI Mastermind", where: "Outskill", when: "2026", url: "https://www.linkedin.com/feed/update/urn:li:activity:7484692311646560256/" },
+    { what: "Leading with Generative AI", where: "Harvard ManageMentor", when: "2025", url: "https://www.linkedin.com/feed/update/urn:li:activity:7384950428679049216/" },
+    { what: "Investment Banking & Financial Modelling", where: "The WallStreet School", when: "2025", url: "https://www.linkedin.com/feed/update/urn:li:activity:7374902609821757440/" },
+    { what: "AI in Finance Masterclass", where: "CFTE", when: "2025", url: "https://www.linkedin.com/feed/update/urn:li:activity:7360287610323333120/" },
+    { what: "SAP FICO", where: "Certification", when: "" },
+    { what: "Data Analytics Job Simulation", where: "Accenture", when: "" },
+    { what: "Commercial Banking Virtual Experience", where: "J.P. Morgan", when: "" },
+    { what: "Career Edge", where: "TCS iON", when: "" }
+  ],
+  awards: [
+    { what: "Fastest Learner Award", where: "Citi · Employee Appreciation Week", when: "2026", url: "https://www.linkedin.com/feed/update/urn:li:activity:7484272817451216897/" },
+    { what: "Certificate of Achievement, USCC Ops Hackathon", where: "Citi", when: "2026", url: "https://www.linkedin.com/feed/update/urn:li:activity:7484812346515689472/" },
+    { what: "Citi Copper Award", where: "Citi", when: "" },
+    { what: "Citi Applause Award", where: "Citi", when: "" }
+  ]
+};
+/* ===================== END OF CONTENT — no need to edit below ===================== */
+
+document.documentElement.dataset.skin = (location.hash.match(/^#theme-(\w+)$/) || [])[1] || CONTENT.theme || "midnight";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const C = CONTENT;
+const COLORS = ["#3b4fd8", "#4fc1c6", "#f7e463", "#e8452c"];
+const colorAt = (i, n) => COLORS[Math.round((n <= 1 ? 1 : i / (n - 1)) * (COLORS.length - 1))];
+const when = j => j.start ? `${j.start} – ${j.end}` : "";
+
+$("name").textContent = C.name;
+$("headline").textContent = C.headline;
+$("summary").textContent = C.summary;
+$("foot").textContent = `© ${new Date().getFullYear()} ${C.name}`;
+$("openTo").innerHTML = C.openTo ? `<span class="dot"></span>${esc(C.openTo)}` : "";
+$("heroLinks").innerHTML = `<a class="btn pri" href="#experience">View experience</a><a class="btn" href="${esc(C.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`;
+$("stats").innerHTML = C.stats.map(s => `<div><b>${esc(s.n)}</b><span>${esc(s.l)}</span></div>`).join("");
+
+/* Experience — newest first in data; chart runs oldest to newest */
+const n = C.experience.length;
+$("xp").innerHTML = C.experience.map((j, i) => `
+  <details class="job reveal" id="job-${i}" ${i === 0 ? "open" : ""}>
+    <summary>
+      <span class="sw" style="background:${colorAt(n - 1 - i, n)}"></span>
+      <div><h3>${esc(j.title)}</h3><div class="co">${esc(j.company)}${j.place ? " · " + esc(j.place) : ""}</div></div>
+      <span class="when">${esc(when(j))}<span class="chev" aria-hidden="true">▾</span></span>
+    </summary>
+    <ul>${j.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+    <div class="tags">${j.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+  </details>`).join("");
+
+/* Career chart */
+const svg = $("svg");
+const pts = [...C.experience].reverse().map((j, i) => ({ ...j, idx: n - 1 - i }));
+const draw = () => {
+  const W = svg.clientWidth, H = svg.clientHeight, small = W < 520;
+  const cs = getComputedStyle(document.documentElement), V = k => cs.getPropertyValue(k).trim();
+  const BG = V("--bg"), LINE = V("--line"), INK = V("--ink"), MUTE = V("--mute"), DOT = V("--r");
+  const padL = small ? 18 : 40, padR = small ? 40 : 90, padT = 52, padB = 46;
+  const total = pts.length + 1;
+  const x = i => padL + (W - padL - padR) * (i / (total - 1));
+  const y = i => H - padB - (H - padT - padB) * Math.pow(i / (total - 1), 1.25);
+  let grid = "";
+  for (let g = 0; g < 4; g++) { const gy = padT + (H - padT - padB) * g / 3; grid += `<line x1="0" x2="${W}" y1="${gy}" y2="${gy}" stroke="${LINE}" stroke-dasharray="2 6"/>`; }
+  const path = pts.map((p, i) => `${i ? "L" : "M"}${x(i)},${y(i)}`).join(" ");
+  const last = pts.length - 1, nx = x(total - 1), ny = y(total - 1);
+  const area = `${path} L${x(last)},${H - padB} L${x(0)},${H - padB} Z`;
+  const nodes = pts.map((p, i) => {
+    const c = colorAt(i, pts.length), lx = x(i), ly = y(i);
+    const anchor = i === 0 ? "start" : "middle";
+    const label = small ? esc(p.title.split(" ")[0]) : esc(p.title);
+    const sub = small ? "" : `<text x="${lx}" y="${ly + 30}" text-anchor="${anchor}" fill="${MUTE}" font-size="13">${esc(p.start || p.company)}</text>`;
+    return `<g class="node" tabindex="0" role="button" aria-label="${esc(p.title)} at ${esc(p.company)}" data-i="${p.idx}">
+      <circle cx="${lx}" cy="${ly}" r="22" fill="transparent"/>
+      <circle class="ring" cx="${lx}" cy="${ly}" r="12" fill="${BG}" stroke="${c}" stroke-width="2"/>
+      <circle cx="${lx}" cy="${ly}" r="6" fill="${c}"/>
+      <text x="${lx}" y="${ly - 22}" text-anchor="${anchor}" fill="${INK}" font-size="${small ? 13 : 15}" font-weight="600">${label}</text>${sub}</g>`;
+  }).join("");
+  svg.innerHTML = `<defs>
+      <linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#3b4fd8"/><stop offset=".4" stop-color="#4fc1c6"/><stop offset=".75" stop-color="#f7e463"/><stop offset="1" stop-color="#e8452c"/></linearGradient>
+      <linearGradient id="ag" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4fc1c6" stop-opacity=".28"/><stop offset="1" stop-color="#4fc1c6" stop-opacity="0"/></linearGradient>
+    </defs>${grid}
+    <path d="${area}" fill="url(#ag)"/>
+    <path id="trend" d="${path}" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M${x(last)},${y(last)} L${nx},${ny}" fill="none" stroke="#e8452c" stroke-width="3" stroke-dasharray="6 8"/>
+    <circle cx="${nx}" cy="${ny}" r="9" fill="none" stroke="#e8452c" stroke-width="2" stroke-dasharray="3 4"/>
+    <text x="${nx}" y="${ny - 22}" text-anchor="end" fill="#e8452c" font-size="${small ? 13 : 15}" font-weight="700">Next</text>
+    ${nodes}`;
+  const t = $("trend"), len = t.getTotalLength();
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !svg.dataset.done) {
+    t.style.strokeDasharray = len; t.style.strokeDashoffset = len;
+    t.getBoundingClientRect(); t.style.transition = "stroke-dashoffset 1.6s ease-out"; t.style.strokeDashoffset = 0;
+    svg.dataset.done = 1;
+  }
+};
+const ro = new ResizeObserver(draw); ro.observe(svg);
+const goJob = i => {
+  const el = $("job-" + i); if (!el) return;
+  el.open = true; el.scrollIntoView({ behavior: "smooth", block: "center" });
+  el.classList.add("hl"); setTimeout(() => el.classList.remove("hl"), 1800);
+};
+svg.addEventListener("click", e => { const g = e.target.closest(".node"); if (g) goJob(g.dataset.i); });
+svg.addEventListener("keydown", e => { const g = e.target.closest(".node"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); goJob(g.dataset.i); } });
+
+/* Projects with filter */
+const FILTERS = [["all", "All"], ["ai", "AI and products"], ["markets", "Markets"], ["finance", "Finance"]];
+const kindColor = { finance: "var(--acc)", markets: "var(--hi)", ai: "var(--warm)" };
+const renderProjects = f => {
+  $("grid").innerHTML = C.projects.filter(p => f === "all" || p.cat === f).map(p => `
+    <article class="proj">
+      <div><span class="kind" style="color:${kindColor[p.cat] || "var(--acc)"}">${esc(p.kind)}</span>${p.status ? `<span class="status${p.status === "Live" ? " live" : ""}">${esc(p.status)}</span>` : ""}</div>
+      <h3>${esc(p.name)}</h3><p>${esc(p.text)}</p>
+      <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <div class="golinks">${p.url ? `<a class="go" href="${esc(p.url)}" target="_blank" rel="noopener">Visit →</a>` : ""}${p.post ? `<a class="go" href="${esc(p.post)}" target="_blank" rel="noopener">Read the post →</a>` : ""}</div>
+    </article>`).join("");
+};
+$("chips").innerHTML = FILTERS.map(([k, l], i) => `<button class="chip" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join("");
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  renderProjects(b.dataset.f);
+});
+renderProjects("all");
+
+const BG = ["#3b4fd8,#4fc1c6", "#e8452c,#f7a63b", "#1d7a72,#4fc1c6", "#5b2a86,#e8452c", "#2b3a8c,#f7e463"];
+$("books").innerHTML = C.books.map((b, i) => `<a class="book" href="${esc(b.url)}" target="_blank" rel="noopener">
+  <div class="cover" style="background:linear-gradient(160deg,${BG[i % BG.length]})">${esc(b.title)}${b.cover ? `<img alt="" loading="lazy" src="https://m.media-amazon.com/images/I/${esc(b.cover)}._SY400_.jpg" onerror="this.remove()">` : ""}</div>
+  <b>${esc(b.title)}</b><span>${esc(b.sub)}</span></a>`).join("");
+const bk = $("books"), step = d => bk.scrollBy({ left: d * (bk.clientWidth * .8), behavior: "smooth" });
+$("bPrev").addEventListener("click", () => step(-1)); $("bNext").addEventListener("click", () => step(1));
+bk.addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+$("wr").innerHTML = C.writing.map(w => `<article class="post reveal"><span class="kind">${esc(w.type)}<span class="date">${esc(w.date || "")}</span></span><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p>${w.url ? `<a href="${esc(w.url)}" target="_blank" rel="noopener">Read on LinkedIn →</a>` : ""}</article>`).join("");
+$("allPosts").href = C.posts;
+$("sk").innerHTML = C.skills.map(s => `<div class="sk reveal"><h3>${esc(s.group)}</h3><div class="tags">${s.items.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div>`).join("");
+const rows = a => a.map(r => `<div class="row"><div><b>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.what)}</a>` : esc(r.what)}</b></div><div class="mute">${esc(r.where)}${r.when ? " · " + esc(r.when) : ""}</div></div>`).join("");
+$("edu").innerHTML = rows(C.education);
+$("cert").innerHTML = rows(C.certifications);
+$("awd").innerHTML = rows(C.awards);
+
+/* Contact */
+$("contactLine").textContent = "I'm interested in finance operations and analyst roles where accuracy and automation both matter. The quickest way to reach me is email or LinkedIn.";
+$("contactLinks").innerHTML = `
+  <a class="btn pri" href="mailto:${esc(C.email)}">${esc(C.email)}</a>
+  <button class="btn" id="copy" type="button">Copy email</button>
+  <a class="btn" href="${esc(C.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="btn" href="#writing">My books</a>`;
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(C.email); $("toast").textContent = "Email copied."; }
+  catch { $("toast").textContent = "Email: " + C.email; }
+});
+
+/* Reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
